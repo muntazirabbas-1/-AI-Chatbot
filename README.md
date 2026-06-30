@@ -105,11 +105,3 @@ crash-safe persistence, swap `CONVERSATIONS` for a database such as PostgreSQL
   credit. Add billing at platform.openai.com/settings/organization/billing;
   the API is pay-as-you-go with no free tier.
 
-## Submission checklist
-
-- [x] Connects to a frontier LLM via official SDK
-- [x] In-memory history array
-- [x] Appends every turn
-- [x] Input validation gate
-- [x] Sliding window / FIFO pruning
-- [x] Clean terminal-style interface
