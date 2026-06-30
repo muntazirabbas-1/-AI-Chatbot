@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stateful // Chat Memory Terminal</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="crt">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="title">session://chat-memory</span>
+      </div>
+      <div class="meta">
+        <span id="model-tag">model: {{ model_name }}</span>
+        <span id="turn-tag">turns: 0</span>
+      </div>
+    </header>
+
+    <main id="log" class="log">
+      <div class="line system">
+        <span class="prompt">&gt;</span>
+        <span class="text">Memory array initialized. H = []. Send a message to begin the loop.</span>
+      </div>
+    </main>
+
+    <form id="composer" class="composer">
+      <span class="prompt input-prompt">you@session ~$</span>
+      <input id="input" type="text" autocomplete="off" placeholder="Type a message and press Enter…" />
+      <button type="submit">send</button>
+      <button type="button" id="reset-btn" title="Clear memory array">reset</button>
+    </form>
+    <div class="hint">Each turn appends to an in-memory array (H) and the whole array is resent every request. A sliding window keeps the payload from overflowing the model's context.</div>
+  </div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
